@@ -32,19 +32,3 @@ requirements.txt     # Django==5.0.7
 ## Customize
 Edit `RESUME_DATA` in `project/settings.py`. Keys: `name`, `title`, `location`, `email`, `phone`, `links`, `summary`, `skills`, `experience`, `education`, `projects`.
 
-## Print/PDF
-Browser Print → Save as PDF. CSS includes print optimizations.
-
-## GitHub Deployment
-```bash
-# Initialize git repo
-git init
-git add .
-git commit -m "Initial commit: Minimal Django resume site"
-
-# Create GitHub repo at https://github.com/YOUR_USERNAME/resume-site
-# Then push:
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/resume-site.git
-git push -u origin main
-```
