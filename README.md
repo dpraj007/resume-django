@@ -1,6 +1,5 @@
-### Minimal Django Resume Site
-
-Ultra-minimal Django project rendering a clean, print-friendly résumé. Optimized for minimal lines of code.
+###  Django Resume Site
+Dhariyasheel Patil
 
 ## Prerequisites
 - Python 3.10+
@@ -49,13 +48,3 @@ git branch -M main
 git remote add origin https://github.com/YOUR_USERNAME/resume-site.git
 git push -u origin main
 ```
-
-## Optimizations Applied
-- Removed admin, auth, sessions, messages apps
-- Removed database config (no models)
-- Removed password validators
-- Removed all comments
-- Minimized middleware stack
-- Deleted unused files: admin.py, models.py, tests.py, apps.py, asgi.py
-- Compressed templates and CSS
-- Total: ~150 lines of code
