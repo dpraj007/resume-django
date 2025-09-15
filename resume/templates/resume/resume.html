@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+{% block title %}{{ resume.name }} - Resume{% endblock %}
+{% block content %}
+<header class="resume-header">
+<h1>{{ resume.name }}</h1>
+<p class="title">{{ resume.title }}</p>
+<p class="contact">
+{{ resume.location }} · <a href="mailto:{{ resume.email }}">{{ resume.email }}</a> · {{ resume.phone }}
+</p>
+{% if resume.links %}
+<ul class="links">
+{% for link in resume.links %}
+<li><a href="{{ link.url }}" target="_blank" rel="noopener">{{ link.label }}</a></li>
+{% endfor %}
+</ul>
+{% endif %}
+</header>
+{% if resume.summary %}
+<section>
+<h2>Summary</h2>
+<p>{{ resume.summary }}</p>
+</section>
+{% endif %}
+{% if resume.skills %}
+<section>
+<h2>Skills</h2>
+<div class="skills">
+{% for category, items in resume.skills.items %}
+<div class="skill-category">
+<h3>{{ category }}</h3>
+<ul>
+{% for item in items %}
+<li>{{ item }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+{% if resume.experience %}
+<section>
+<h2>Experience</h2>
+{% for job in resume.experience %}
+<article class="job">
+<header>
+<h3>{{ job.role }} — {{ job.company }}</h3>
+<div class="meta">{{ job.location }} · {{ job.start }} — {{ job.end }}</div>
+</header>
+{% if job.bullets %}
+<ul>
+{% for b in job.bullets %}
+<li>{{ b }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+</article>
+{% endfor %}
+</section>
+{% endif %}
+{% if resume.education %}
+<section>
+<h2>Education</h2>
+{% for edu in resume.education %}
+<article class="education">
+<header>
+<h3>{{ edu.degree }} — {{ edu.school }}</h3>
+<div class="meta">{{ edu.year }}{% if edu.gpa %} · GPA: {{ edu.gpa }}{% endif %}</div>
+</header>
+</article>
+{% endfor %}
+</section>
+{% endif %}
+{% if resume.projects %}
+<section>
+<h2>Projects</h2>
+{% for proj in resume.projects %}
+<article class="project">
+<h3>
+{% if proj.url %}
+<a href="{{ proj.url }}" target="_blank" rel="noopener">{{ proj.name }}</a>
+{% else %}
+{{ proj.name }}
+{% endif %}
+</h3>
+<p>{{ proj.description }}</p>
+{% if proj.tech %}
+<p class="tech">Tech: {{ proj.tech|join:", " }}</p>
+{% endif %}
+</article>
+{% endfor %}
+</section>
+{% endif %}
+{% endblock %}
